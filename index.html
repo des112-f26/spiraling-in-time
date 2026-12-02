@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spiraling in Time</title>
+<meta name="description" content="Spiraling in Time: one spiral, three turns. Push back against time by typing, keeping up, or writing, while your parents sink toward the center.">
+<meta name="theme-color" content="#FDFFF7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Unbounded:wght@900&amp;family=Bodoni+Moda:ital,wght@1,700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<div id="game">
+  <canvas id="cv" tabindex="0" aria-label="Three Turns. Swipe or use the buttons to turn one spiral. Upright: type the yellow letter to push back. On its side: press each letter as the clock hand reaches it. Upside down: type the words on the rim. A green fill shows how far time has carried you; your parents sink toward the center."></canvas>
+  <div id="tip" role="tooltip"></div>
+</div>
+<nav id="turns" aria-label="Turn the spiral">
+  <button type="button" data-m="up" title="upright: the funnel. type the letters to push back." aria-pressed="true">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7h26L16 28z" fill="none" stroke="#50514F" stroke-width="3" stroke-linejoin="round"/></svg>upright · hold on <kbd>1</kbd></button>
+  <button type="button" data-m="side" title="on its side: the dial. press each letter as the hand reaches it." aria-pressed="false">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#50514F" stroke-width="3"/><circle cx="16" cy="16" r="7" fill="none" stroke="#50514F" stroke-width="2.5"/><circle cx="16" cy="16" r="2.2" fill="#50514F"/></svg>on its side · second hand <kbd>2</kbd></button>
+  <button type="button" data-m="down" title="upside down: the words. type on the rim." aria-pressed="false">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25h26L16 4z" fill="none" stroke="#50514F" stroke-width="3" stroke-linejoin="round"/></svg>upside down · run-on <kbd>3</kbd></button>
+</nav>
+<div id="pad" aria-label="Touch keys"></div>
+<noscript><p style="text-align:center">spiraling in time needs javascript to run.</p></noscript>
+<input id="type" aria-label="Type here" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+</main>
+<script src="js/core.js"></script>
+<script src="js/shape.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
