@@ -1,0 +1,53 @@
+/* Spiraling in Time — styles. Palette: charcoal #50514F, periwinkle #B4ADEA, porcelain #FDFFF7, spring green #59FFA0, banana cream #FFED65. */
+:root{--bg:#FDFFF7;--ink:#50514F;--mut:#6A6B68;--peri:#B4ADEA;--green:#59FFA0;--yellow:#FFED65;--line:#E2E3DA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito','Varela Round',system-ui,sans-serif}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#game{width:min(100%,calc((100vh - 96px) * 1.5))}
+@supports (height:100dvh){#game{width:min(100%,calc((100dvh - 96px) * 1.5))}
+}
+#game{position:relative;flex:0 0 auto}
+#cv{display:block;width:100%;aspect-ratio:960/640;outline:none;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+#cv:focus-visible{box-shadow:0 0 0 3px var(--ink)}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:700 13px 'Nunito',sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .12s;transform:translate(-50%,-140%)}
+#turns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 0}
+#turns button{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;min-height:52px;border:2.5px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:800 14px 'Nunito',sans-serif;cursor:pointer}
+#turns button svg{width:32px;height:32px}
+#turns button[aria-pressed="true"]{background:var(--yellow)}
+#turns button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#turns kbd{font:900 11px 'Unbounded',sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:3px 6px}
+#pad{display:none;grid-template-columns:repeat(4,66px);gap:12px;justify-content:center;margin:14px auto 0}
+#pad button{width:66px;height:66px;border-radius:50%;border:2.5px solid var(--bg);background:var(--ink);color:var(--bg);font:900 20px 'Unbounded',sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pad button.cur{background:var(--yellow);border:3.5px solid var(--ink);color:var(--ink)}
+@media (pointer:coarse),(max-width:700px){#pad.show{display:grid}
+}
+#type{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:50%;top:50%;font-size:16px}
+
+/* ---------- small screens ---------- */
+@media (max-width:640px){
+  #turns{gap:8px}
+  #turns button{min-height:44px;padding:6px 12px 6px 8px;font-size:12px;gap:6px}
+  #turns button svg{width:24px;height:24px}
+  #turns kbd{display:none}
+}
+@media (pointer:coarse){#turns kbd{display:none}
+}
+/* short landscape phones: keep the spiral and the buttons on one screen */
+@media (max-height:480px) and (orientation:landscape){
+  main{gap:4px}
+  main{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  #game{width:min(100%,calc((100dvh - 80px) * 1.5))}
+  #turns button{min-height:40px}
+  #pad{grid-template-columns:repeat(4,52px);gap:8px;margin-top:4px}
+  #pad button{width:52px;height:52px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}
+}
+/* touch phones held sideways: also leave room for the A S D F keys */
+@media (max-height:480px) and (orientation:landscape) and (pointer:coarse){
+  #game{width:min(100%,calc((100dvh - 140px) * 1.5))}
+}
